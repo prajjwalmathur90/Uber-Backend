@@ -5,11 +5,18 @@ import { connectDB } from "./config/db.js";
 import { connectRedis } from "./config/redisClient.js";
 import { authRouter } from "./routes/auth.route.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import cors from "cors";
 
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(
+  cors({
+    origin: ["http://localhost:5173"],
+    credentials: true,
+  }),
+);
 
 app.get("/health", (_req, res) => {
   res.json({

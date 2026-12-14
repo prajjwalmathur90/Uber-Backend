@@ -15,8 +15,8 @@ export const createUserSchema = z.object({
     .string({ required_error: "Password is required" })
     .min(6, "Password must be at least 6 characters"),
   role: z.enum(["driver", "passenger"]).optional().default("passenger"),
-  location: z.object(
-    {
+  location: z
+    .object({
       type: z.literal("Point").optional().default("Point"),
       coordinates: z
         .tuple([
@@ -29,10 +29,12 @@ export const createUserSchema = z.object({
             .min(-90, "Latitude must be between -90 and 90")
             .max(90, "Latitude must be between -90 and 90"),
         ])
-        .describe("Coordinates [longitude, latitude]"),
-    },
-    { required_error: "Location is required" },
-  ),
+        .describe("Coordinates [longitude, latitude]")
+        .optional()
+        .default([0, 0]),
+    })
+    .optional()
+    .default({ type: "Point", coordinates: [0, 0] }),
 });
 
 export class CreateUserDto {
@@ -43,7 +45,7 @@ export class CreateUserDto {
     this.role = role;
     this.location = {
       type: location?.type || "Point",
-      coordinates: location.coordinates,
+      coordinates: location?.coordinates || [0, 0],
     };
   }
 }
