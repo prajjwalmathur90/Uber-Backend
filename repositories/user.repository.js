@@ -4,6 +4,14 @@ export async function findUserByEmail(email) {
   return User.findOne({ email });
 }
 
+export async function findUserByEmailWithPassword(email) {
+  return User.findOne({ email }).select("+password");
+}
+
+export async function findUserById(id) {
+  return User.findById(id);
+}
+
 export async function createUser(userDto) {
   return User.create({
     name: userDto.name,
