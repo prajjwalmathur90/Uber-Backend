@@ -13,21 +13,22 @@ const bookingSchema = new mongoose.Schema(
     },
     source: {
       latitude: {
-        type: number,
+        type: Number,
       },
       longitude: {
-        type: number,
+        type: Number,
       },
     },
     destination: {
       latitude: {
-        type: number,
+        type: Number,
       },
       longitude: {
-        type: number,
+        type: Number,
       },
     },
     fare: Number,
+    distance: Number,
     status: {
       type: String,
       enum: ["accepted", "pending", "completed", "cancelled"],

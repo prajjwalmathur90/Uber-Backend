@@ -5,7 +5,9 @@ import { connectDB } from "./config/db.js";
 import { connectRedis } from "./config/redisClient.js";
 import { authRouter } from "./routes/auth.route.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import { notFound } from "./middlewares/notFound.js";
 import cors from "cors";
+import passengerRouter from "./routes/passenger.route.js";
 
 const app = express();
 
@@ -26,7 +28,9 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/passengers", passengerRouter);
 
+app.use(notFound);
 app.use(errorHandler);
 
 async function startServer() {
