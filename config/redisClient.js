@@ -17,3 +17,5 @@ export async function connectRedis() {
   }
   return redisClient;
 }
+
+export default redisClient;

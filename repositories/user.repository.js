@@ -12,6 +12,10 @@ export async function findUserById(id) {
   return User.findById(id);
 }
 
+export async function findAllUsers(filter = {}) {
+  return User.find(filter);
+}
+
 export async function createUser(userDto) {
   return User.create({
     name: userDto.name,
@@ -20,4 +24,12 @@ export async function createUser(userDto) {
     role: userDto.role,
     location: userDto.location,
   });
+}
+
+export async function updateUserRepository(id, data) {
+  return User.findByIdAndUpdate(
+    id,
+    { $set: data },
+    { new: true, runValidators: true },
+  );
 }

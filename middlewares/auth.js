@@ -53,3 +53,16 @@ export async function authMiddleware(req, _res, next) {
 
   return next();
 }
+
+export function authorizeRoles(...allowedRoles) {
+  return (req, _res, next) => {
+    const role = req.user?.role || req.auth?.role;
+    if (!role || !allowedRoles.includes(role)) {
+      const error = new Error("Forbidden: insufficient permissions");
+      error.statusCode = 403;
+      throw error;
+    }
+
+    return next();
+  };
+}

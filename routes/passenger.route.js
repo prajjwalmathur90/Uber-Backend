@@ -7,7 +7,7 @@ import { createBookingController } from "../controllers/booking.controller.js";
 const passengerRouter = express.Router();
 
 passengerRouter.post(
-  "/booking",
+  "/ride",
   authMiddleware,
   validate(createBookingSchema),
   createBookingController,
