@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bookingIdSchema } from "./booking.dto.js";
 
 export const updateLocationSchema = z.object({
   latitude: z
@@ -27,18 +28,10 @@ export class UpdateLocationDto {
   }
 }
 
-const objectIdSchema = z
-  .string({
-    required_error: "Booking ID is required",
-    invalid_type_error: "Booking ID must be a string",
-  })
-  .trim()
-  .regex(/^[0-9a-fA-F]{24}$/, "Invalid booking ID");
-
 export const confirmBookingSchema = z
   .object({
-    bookingId: objectIdSchema.optional(),
-    rideId: objectIdSchema.optional(),
+    bookingId: bookingIdSchema.optional(),
+    rideId: bookingIdSchema.optional(),
   })
   .refine((data) => Boolean(data.bookingId || data.rideId), {
     message: "Booking ID is required",

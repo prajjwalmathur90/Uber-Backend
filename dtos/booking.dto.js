@@ -20,14 +20,26 @@ const coordinatesPointSchema = z.object(
   { required_error: "Coordinates are required" },
 );
 
-export const createBookingSchema = z.object({
-  passenger: z
-    .string()
+export function createObjectIdSchema(label = "ID") {
+  return z
+    .string({
+      required_error: `${label} is required`,
+      invalid_type_error: `${label} must be a string`,
+    })
     .trim()
-    .regex(/^[0-9a-fA-F]{24}$/, "Invalid passenger ID")
-    .optional(),
+    .regex(/^[0-9a-fA-F]{24}$/, `Invalid ${label.toLowerCase()}`);
+}
+
+export const bookingIdSchema = createObjectIdSchema("Booking ID");
+
+export const createBookingSchema = z.object({
+  passenger: createObjectIdSchema("Passenger ID").optional(),
   source: coordinatesPointSchema,
   destination: coordinatesPointSchema,
+});
+
+export const bookingIdParamSchema = z.object({
+  id: bookingIdSchema,
 });
 
 export class CreateBookingDto {

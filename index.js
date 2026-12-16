@@ -10,6 +10,7 @@ import cors from "cors";
 import passengerRouter from "./routes/passenger.route.js";
 import driverRouter from "./routes/driver.route.js";
 import userRouter from "./routes/user.route.js";
+import bookingRouter from "./routes/booking.route.js";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/passengers", passengerRouter);
 app.use("/api/drivers", driverRouter);
 app.use("/api/users", userRouter);
+app.use("/api/bookings", bookingRouter);
 
 app.use(notFound);
 app.use(errorHandler);

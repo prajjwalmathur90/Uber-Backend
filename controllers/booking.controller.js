@@ -3,6 +3,7 @@ import { createBookingDto } from "../dtos/booking.dto.js";
 import {
   createBookingService,
   findNearByDrivers,
+  getBookingByIdService,
 } from "../services/booking.service.js";
 import { SOCKET_URL } from "../config/env.js";
 import { LocationService } from "../services/location.service.js";
@@ -49,4 +50,13 @@ export async function createBookingController(req, res) {
   }
 
   return res.status(201).json({ status: "success", data: booking });
+}
+
+export async function getBookingByIdController(req, res) {
+  const booking = await getBookingByIdService(req.params.id);
+
+  return res.status(200).json({
+    status: "success",
+    data: booking,
+  });
 }

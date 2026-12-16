@@ -1,5 +1,8 @@
 import { toBookingResponseDto } from "../dtos/booking.dto.js";
-import { createBookingRepository } from "../repositories/booking.repository.js";
+import {
+  createBookingRepository,
+  findBookingByIdRepository,
+} from "../repositories/booking.repository.js";
 import { calculateDistanceKm } from "../utils/distance.js";
 import { LocationService } from "./location.service.js";
 
@@ -38,4 +41,15 @@ export async function findNearByDrivers(location, radius = 5) {
     radiusKm,
   );
   return nearByDrivers;
+}
+
+export async function getBookingByIdService(bookingId) {
+  const booking = await findBookingByIdRepository(bookingId);
+  if (!booking) {
+    const error = new Error("Booking not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return toBookingResponseDto(booking);
 }
