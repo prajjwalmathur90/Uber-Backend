@@ -50,4 +50,10 @@ export class LocationService {
       );
     }
   }
+
+  async getNotifiedDrivers(bookingId) {
+    return await redisClient.sMembers(`notifiedDrivers:${bookingId}`);
+  }
 }
+
+export default LocationService;

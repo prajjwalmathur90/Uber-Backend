@@ -31,11 +31,10 @@ export async function createBookingController(req, res) {
   };
 
   const bookingId = booking.id || booking._id?.toString();
-  const socketBaseUrl = SOCKET_URL.replace(/\/+$/, "");
 
   try {
     const notificationResponse = await axios.post(
-      `${socketBaseUrl}/api/notifications/notify`,
+      `${SOCKET_URL}/api/notifications/notify`,
       {
         rideId: bookingId,
         rideInfo,
@@ -44,7 +43,7 @@ export async function createBookingController(req, res) {
     );
 
     await locationService.storeNotifiedDrivers(bookingId, driverIds);
-    console.log("Notification Send Successfully", notificationResponse.data);
+    console.log(notificationResponse.data);
   } catch (error) {
     console.error(`Failed to notify drivers:`, error);
   }

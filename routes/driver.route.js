@@ -1,6 +1,12 @@
 import express from "express";
-import { updateLocation } from "../controllers/driver.controller.js";
-import { updateLocationSchema } from "../dtos/driver.dto.js";
+import {
+  updateLocation,
+  confirmBooking,
+} from "../controllers/driver.controller.js";
+import {
+  confirmBookingSchema,
+  updateLocationSchema,
+} from "../dtos/driver.dto.js";
 import { authMiddleware, authorizeRoles } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 
@@ -12,6 +18,14 @@ driverRouter.post(
   authorizeRoles("driver"),
   validate(updateLocationSchema),
   updateLocation,
+);
+
+driverRouter.post(
+  "/confirm",
+  authMiddleware,
+  authorizeRoles("driver"),
+  validate(confirmBookingSchema),
+  confirmBooking,
 );
 
 export default driverRouter;
