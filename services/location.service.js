@@ -24,19 +24,47 @@ export class LocationService {
   }
 
   async setDriverSocket(driverId, socketId) {
-    await redisClient.set(`driver:${driverId}`, socketId);
+    const id = String(driverId);
+    const sid = String(socketId);
+    const previousSocketId = await redisClient.get(`driver:${id}`);
+
+    if (previousSocketId && previousSocketId !== sid) {
+      await redisClient.del(`socket:${previousSocketId}`);
+    }
+
+    await Promise.all([
+      redisClient.set(`driver:${id}`, sid),
+      redisClient.set(`socket:${sid}`, id),
+    ]);
   }
 
   async getDriverSocket(driverId) {
-    return await redisClient.get(`driver:${driverId}`);
+    return await redisClient.get(`driver:${String(driverId)}`);
   }
 
   async deleteDriverSocket(driverId) {
-    await redisClient.del(`driver:${driverId}`);
+    const id = String(driverId);
+    const socketId = await redisClient.get(`driver:${id}`);
+    const keysToDelete = socketId
+      ? [`driver:${id}`, `socket:${socketId}`]
+      : [`driver:${id}`];
+
+    await redisClient.del(keysToDelete);
   }
 
   async deleteBySocketId(socketId) {
-    await this.deleteDriverSocket(redisClient.get(socketId));
+    const sid = String(socketId);
+    const driverId = await redisClient.get(`socket:${sid}`);
+    if (!driverId) return null;
+
+    const currentSocketId = await redisClient.get(`driver:${driverId}`);
+    const keysToDelete =
+      currentSocketId === sid
+        ? [`driver:${driverId}`, `socket:${sid}`]
+        : [`socket:${sid}`];
+
+    await redisClient.del(keysToDelete);
+    return driverId;
   }
 
   async storeNotifiedDrivers(bookingId, driverIds) {
